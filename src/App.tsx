@@ -1,7 +1,7 @@
 // src/App.tsx
 import { IonApp, IonRouterOutlet } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Switch,Redirect} from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
 import AdminSetup from './components/AdminSetup';
