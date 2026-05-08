@@ -1,53 +1,73 @@
-import { Redirect, Route } from 'react-router-dom';
-import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
+// src/App.tsx
+import { IonApp, IonRouterOutlet } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import Home from './pages/Home';
+import { Route, Switch } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+
+import AdminSetup from './components/AdminSetup';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import UsersPage from './pages/UsersPage';
+
+import AuthService from './services/AuthService';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
 
-/* Basic CSS for apps built with Ionic */
-import '@ionic/react/css/normalize.css';
-import '@ionic/react/css/structure.css';
-import '@ionic/react/css/typography.css';
+const App: React.FC = () => {
+  const [isSetupComplete, setIsSetupComplete] = useState(false);
+  const [hasAdmin, setHasAdmin] = useState<boolean | null>(null);
 
-/* Optional CSS utils that can be commented out */
-import '@ionic/react/css/padding.css';
-import '@ionic/react/css/float-elements.css';
-import '@ionic/react/css/text-alignment.css';
-import '@ionic/react/css/text-transformation.css';
-import '@ionic/react/css/flex-utils.css';
-import '@ionic/react/css/display.css';
+  useEffect(() => {
+    checkAdminExists();
+  }, []);
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+  const checkAdminExists = async () => {
+    const hasAdminUser = await AuthService.hasAdmin();
+    setHasAdmin(hasAdminUser);
+    setIsSetupComplete(hasAdminUser);
+  };
 
-/* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
+  const handleSetupComplete = () => {
+    setIsSetupComplete(true);
+  };
 
-/* Theme variables */
-import './theme/variables.css';
+  // Still checking
+  if (hasAdmin === null) {
+    return (
+      <IonApp>
+        <div className="ion-padding ion-text-center">
+          <p>Loading...</p>
+        </div>
+      </IonApp>
+    );
+  }
 
-setupIonicReact();
+  // No admin exists - show setup screen
+  if (!isSetupComplete) {
+    return (
+      <IonApp>
+        <AdminSetup onSetupComplete={handleSetupComplete} />
+      </IonApp>
+    );
+  }
 
-const App: React.FC = () => (
-  <IonApp>
-    <IonReactRouter>
-      <IonRouterOutlet>
-        <Route exact path="/home">
-          <Home />
-        </Route>
-        <Route exact path="/">
-          <Redirect to="/home" />
-        </Route>
-      </IonRouterOutlet>
-    </IonReactRouter>
-  </IonApp>
-);
+  // Normal app with routes
+  return (
+    <IonApp>
+      <IonReactRouter>
+        <IonRouterOutlet>
+          <Switch>
+            <Route path="/login" component={Login} exact />
+            <ProtectedRoute path="/dashboard" component={Dashboard} exact requiredRole="admin" />
+            <ProtectedRoute path="/users" component={UsersPage} exact requiredRole="admin" />
+            <Route path="/" exact render={() => <Redirect to="/dashboard" />} />
+          </Switch>
+        </IonRouterOutlet>
+      </IonReactRouter>
+    </IonApp>
+  );
+};
 
 export default App;

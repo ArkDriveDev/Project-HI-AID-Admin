@@ -107,4 +107,6 @@ class AuthService {
   }
 }
 
+export type { User } from './supabase';
+
 export default new AuthService();
