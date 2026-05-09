@@ -6,15 +6,13 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonItem,
-  IonLabel,
-  IonInput,
   IonButton,
   IonText,
   IonSpinner
 } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
 import AuthService from '../services/AuthService';
+import './Login.css';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -46,41 +44,73 @@ const Login: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
-          <IonTitle>Admin Login</IonTitle>
+        <IonToolbar className="login-toolbar">
+          <IonTitle>PROJECT HI AID</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent className="ion-padding">
-        <div style={{ maxWidth: '400px', margin: '0 auto', marginTop: '50px' }}>
-          <IonItem>
-            <IonLabel position="stacked">Email</IonLabel>
-            <IonInput
-              type="email"
-              value={email}
-              onIonInput={(e) => setEmail(e.detail.value || '')}
-              placeholder="admin@example.com"
-            />
-          </IonItem>
+      <IonContent className="login-content">
+        <div className="login-container">
+          {/* Header */}
+          <div className="login-header">
+            <h1 className="login-title">WELCOME BACK</h1>
+            <div className="title-underline"></div>
+            <p className="login-subtitle">ADMIN LOGIN</p>
+          </div>
 
-          <IonItem>
-            <IonLabel position="stacked">Password</IonLabel>
-            <IonInput
-              type="password"
-              value={password}
-              onIonInput={(e) => setPassword(e.detail.value || '')}
-              placeholder="Enter your password"
-            />
-          </IonItem>
+          {/* Login Card */}
+          <div className="login-card">
+            <div className="card-inner">
+              <h2 className="card-title">Sign In</h2>
+              <p className="card-description">
+                Enter your credentials to access the admin dashboard.
+              </p>
 
-          {error && (
-            <IonText color="danger">
-              <p className="ion-padding-start">{error}</p>
-            </IonText>
-          )}
+              {/* Email Input */}
+              <div className="input-group">
+                <label className="input-label">EMAIL ADDRESS</label>
+                <input
+                  type="email"
+                  className="fancy-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+                />
+              </div>
 
-          <IonButton expand="block" onClick={handleLogin} disabled={isLoading} className="ion-margin-top">
-            {isLoading ? <IonSpinner name="crescent" /> : 'Login'}
-          </IonButton>
+              {/* Password Input */}
+              <div className="input-group">
+                <label className="input-label">PASSWORD</label>
+                <input
+                  type="password"
+                  className="fancy-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+                />
+              </div>
+
+              {error && (
+                <div className="error-message">
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* Login Button */}
+              <button
+                className="login-button"
+                onClick={handleLogin}
+                disabled={isLoading}
+              >
+                {isLoading ? <IonSpinner name="crescent" /> : 'LOGIN'}
+              </button>
+
+              <div className="card-footer">
+                <p>SECURE ADMIN ACCESS • PROJECT HI AID</p>
+              </div>
+            </div>
+          </div>
         </div>
       </IonContent>
     </IonPage>
