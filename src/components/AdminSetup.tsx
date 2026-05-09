@@ -3,18 +3,11 @@ import { useState, useEffect } from 'react';
 import {
   IonContent,
   IonPage,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonItem,
-  IonLabel,
-  IonInput,
-  IonButton,
-  IonText,
   IonSpinner,
   IonAlert
 } from '@ionic/react';
 import AuthService from '../services/AuthService';
+import './AdminSetup.css';
 
 interface AdminSetupProps {
   onSetupComplete: () => void;
@@ -65,7 +58,7 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
     const result = await AuthService.signUp(email, password, username);
     
     if (result.success) {
-      setSuccessMessage(result.notification || '✅ Admin account created successfully!');
+      setSuccessMessage(result.notification || 'Admin account created successfully');
       setShowSuccess(true);
       setTimeout(() => {
         onSetupComplete();
@@ -80,7 +73,7 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
   if (hasAdmin === null) {
     return (
       <IonPage>
-        <IonContent className="ion-padding ion-text-center">
+        <IonContent className="admin-loading">
           <IonSpinner name="crescent" />
           <p>Checking admin status...</p>
         </IonContent>
@@ -90,80 +83,101 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>✨ First Admin Setup ✨</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent className="ion-padding">
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h2>Welcome! 👋</h2>
-          <p>No admin user found. Let's create your admin account!</p>
-          <p><small>You will be the first administrator of this system.</small></p>
+      <IonContent className="admin-setup-content" scroll={false}>
+        <div className="admin-setup-container">
+          {/* Header */}
+          <div className="setup-header">
+            <h1 className="setup-title">PROJECT HI AID</h1>
+            <div className="title-underline"></div>
+            <p className="setup-subtitle">ADMIN SETUP</p>
+          </div>
+
+          {/* Card */}
+          <div className="setup-card">
+            <div className="card-inner">
+              <h2 className="card-title">Welcome</h2>
+              <p className="card-description">
+                No admin user found. Create your administrator account.
+              </p>
+
+              {/* Username */}
+              <div className="input-group">
+                <label className="input-label">USERNAME</label>
+                <input
+                  type="text"
+                  className="fancy-input"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter your username"
+                  disabled={isLoading}
+                />
+              </div>
+
+              {/* Email */}
+              <div className="input-group">
+                <label className="input-label">EMAIL ADDRESS</label>
+                <input
+                  type="email"
+                  className="fancy-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  disabled={isLoading}
+                />
+              </div>
+
+              {/* Password */}
+              <div className="input-group">
+                <label className="input-label">PASSWORD</label>
+                <input
+                  type="password"
+                  className="fancy-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password (min. 6 characters)"
+                  disabled={isLoading}
+                />
+              </div>
+
+              {/* Confirm Password */}
+              <div className="input-group">
+                <label className="input-label">CONFIRM PASSWORD</label>
+                <input
+                  type="password"
+                  className="fancy-input"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm your password"
+                  disabled={isLoading}
+                />
+              </div>
+
+              {error && (
+                <div className="error-message">
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* Button */}
+              <button
+                className="setup-button"
+                onClick={handleSetup}
+                disabled={isLoading}
+              >
+                {isLoading ? <IonSpinner name="crescent" /> : 'CREATE ADMIN ACCOUNT'}
+              </button>
+
+              <div className="card-footer">
+                <p>SECURE ADMIN SETUP • PROJECT HI AID</p>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <IonItem>
-          <IonLabel position="stacked">Username</IonLabel>
-          <IonInput
-            value={username}
-            onIonInput={(e) => setUsername(e.detail.value || '')}
-            placeholder="e.g., admin_john"
-            disabled={isLoading}
-          />
-        </IonItem>
-
-        <IonItem>
-          <IonLabel position="stacked">Email</IonLabel>
-          <IonInput
-            type="email"
-            value={email}
-            onIonInput={(e) => setEmail(e.detail.value || '')}
-            placeholder="admin@example.com"
-            disabled={isLoading}
-          />
-        </IonItem>
-
-        <IonItem>
-          <IonLabel position="stacked">Password</IonLabel>
-          <IonInput
-            type="password"
-            value={password}
-            onIonInput={(e) => setPassword(e.detail.value || '')}
-            placeholder="At least 6 characters"
-            disabled={isLoading}
-          />
-        </IonItem>
-
-        <IonItem>
-          <IonLabel position="stacked">Confirm Password</IonLabel>
-          <IonInput
-            type="password"
-            value={confirmPassword}
-            onIonInput={(e) => setConfirmPassword(e.detail.value || '')}
-            placeholder="Confirm your password"
-            disabled={isLoading}
-          />
-        </IonItem>
-
-        {error && (
-          <IonText color="danger">
-            <p className="ion-padding-start">{error}</p>
-          </IonText>
-        )}
-
-        <IonButton
-          expand="block"
-          onClick={handleSetup}
-          disabled={isLoading}
-          className="ion-margin-top"
-        >
-          {isLoading ? <IonSpinner name="crescent" /> : 'Create Admin Account'}
-        </IonButton>
 
         <IonAlert
           isOpen={showSuccess}
           onDidDismiss={() => setShowSuccess(false)}
-          header="✅ Admin Account Created!"
+          header="SUCCESS"
           message={successMessage}
           buttons={['OK']}
         />

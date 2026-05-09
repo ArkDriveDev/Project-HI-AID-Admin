@@ -1,0 +1,250 @@
+/* src/components/AdminSetup.css */
+
+/* Loading State */
+.admin-loading {
+  --background: #0a0e27;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+/* Main Content */
+.admin-setup-content {
+  --background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1230 100%);
+}
+
+.admin-setup-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Header */
+.setup-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.setup-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.title-underline {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, #3b82f6, transparent);
+  margin: 0 auto 16px auto;
+  border-radius: 2px;
+}
+
+.setup-subtitle {
+  font-size: 14px;
+  color: #60a5fa;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+/* Card - Balanced Width */
+.setup-card {
+  width: 480px;
+  max-width: 90%;
+  background: rgba(15, 25, 50, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card-inner {
+  padding: 40px;
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.card-description {
+  font-size: 14px;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.input-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+/* Fancy Input - Balanced Width with Hover Effect */
+.fancy-input {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 14px;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Hover Effect */
+.fancy-input:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Focus Effect */
+.fancy-input:focus {
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Placeholder Styling */
+.fancy-input::placeholder {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Disabled State */
+.fancy-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error Message */
+.error-message {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.error-message span {
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+/* Fancy Button */
+.setup-button {
+  width: 100%;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border: none;
+  border-radius: 40px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.4);
+  margin-top: 8px;
+}
+
+/* Button Hover Effect */
+.setup-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.6);
+}
+
+/* Button Active Effect */
+.setup-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Button Disabled State */
+.setup-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card Footer */
+.card-footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+.card-footer p {
+  font-size: 10px;
+  color: #475569;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .setup-card {
+    width: 95%;
+  }
+  
+  .card-inner {
+    padding: 28px 24px;
+  }
+  
+  .setup-title {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+  
+  .card-title {
+    font-size: 22px;
+  }
+  
+  .fancy-input {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .setup-button {
+    padding: 14px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+  
+  .input-label {
+    font-size: 10px;
+  }
+}
