@@ -1,19 +1,47 @@
 // src/pages/Dashboard.tsx
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonText } from '@ionic/react';
+import { useState, useEffect } from 'react';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonText, IonSpinner } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
-import AuthService from '../services/AuthService';
+import { supabase } from '../services/supabase';
 
-interface DashboardProps {
-  user: any;
-}
-
-const Dashboard: React.FC<DashboardProps> = ({ user }) => {
+const Dashboard: React.FC = () => {
+  const [user, setUser] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const history = useHistory();
 
+  useEffect(() => {
+    loadUser();
+  }, []);
+
+  const loadUser = async () => {
+    const { data: { user: authUser } } = await supabase.auth.getUser();
+    if (authUser) {
+      const { data: profile } = await supabase
+        .from('users')
+        .select('*')
+        .eq('email', authUser.email)
+        .single();
+      setUser(profile);
+    }
+    setIsLoading(false);
+  };
+
   const handleLogout = async () => {
-    await AuthService.signOut();
+    await supabase.auth.signOut();
+    localStorage.removeItem('currentUser');
     history.push('/login');
   };
+
+  if (isLoading) {
+    return (
+      <IonPage>
+        <IonContent className="ion-padding ion-text-center">
+          <IonSpinner name="crescent" />
+          <p>Loading...</p>
+        </IonContent>
+      </IonPage>
+    );
+  }
 
   return (
     <IonPage>
@@ -23,9 +51,10 @@ const Dashboard: React.FC<DashboardProps> = ({ user }) => {
         </IonToolbar>
       </IonHeader>
       <IonContent className="ion-padding">
-        <h2>Welcome, {user.username}! 👋</h2>
+        <h2>Welcome, {user?.display_name || user?.username}! 👋</h2>
         <IonText>
-          <p>You are logged in as an <strong>Admin</strong>.</p>
+          <p>You are logged in as an <strong>{user?.role?.toUpperCase()}</strong>.</p>
+          <p>Email: {user?.email}</p>
         </IonText>
         
         <IonButton expand="block" routerLink="/users">

@@ -1,0 +1,36 @@
+/* src/pages/UsersPage.css */
+.user-email {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.user-meta {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.admin-badge {
+  font-size: 14px;
+  margin-left: 5px;
+}
+
+.user-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.promote-button {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 12px;
+}
+
+.no-users {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}

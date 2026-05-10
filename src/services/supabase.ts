@@ -1,15 +1,18 @@
-// src/services/supabase.ts
+// src/utils/supabase.ts (or wherever you have it)
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseKey = import.meta.env.VITE_SUPABASE_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+console.log('[Supabase] Initializing with:', {
+  url: supabaseUrl,
+  key: supabaseKey?.slice(0, 5) + '...'
+});
 
-export interface User {
-  id: string;
-  email: string;
-  username: string;
-  role: 'admin' | 'user';
-  created_at: string;
-}
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true
+  }
+});

@@ -1,5 +1,4 @@
-// src/pages/Login.tsx
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   IonPage,
   IonHeader,
@@ -7,11 +6,10 @@ import {
   IonTitle,
   IonContent,
   IonButton,
-  IonText,
   IonSpinner
 } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
-import AuthService from '../services/AuthService';
+import { supabase } from '../services/supabase';
 import './Login.css';
 
 const Login: React.FC = () => {
@@ -19,7 +17,58 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [checkingAdmin, setCheckingAdmin] = useState(true);
   const history = useHistory();
+
+  useEffect(() => {
+    checkExistingAdmin();
+    checkCurrentSession();
+  }, []);
+
+  const checkCurrentSession = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const { data: userData } = await supabase
+        .from('users')
+        .select('role')
+        .eq('user_email', session.user.email)
+        .single();
+      
+      if (userData?.role === 'admin') {
+        history.push('/dashboard');
+      }
+    }
+  };
+
+ // In Login.tsx, update checkExistingAdmin function:
+
+const checkExistingAdmin = async () => {
+  try {
+    const { data, error } = await supabase
+      .from('users')
+      .select('id')
+      .eq('role', 'admin')
+      .limit(1);
+    
+    // Only redirect to setup if absolutely no users exist AND no admin
+    if ((!data || data.length === 0)) {
+      // Also check if any user exists at all
+      const { data: anyUser } = await supabase
+        .from('users')
+        .select('id')
+        .limit(1);
+      
+      if (!anyUser || anyUser.length === 0) {
+        history.replace('/setup');
+        return;
+      }
+    }
+  } catch (error) {
+    console.error('Error checking admin:', error);
+  } finally {
+    setCheckingAdmin(false);
+  }
+};
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -30,16 +79,64 @@ const Login: React.FC = () => {
     setIsLoading(true);
     setError('');
 
-    const result = await AuthService.signIn(email, password);
-    
-    if (result.success) {
-      history.push('/dashboard');
-    } else {
-      setError(result.error || 'Login failed');
+    try {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (signInError) throw signInError;
+
+      if (data.user) {
+        // Check if user is admin
+        const { data: userData } = await supabase
+          .from('users')
+          .select('role')
+          .eq('user_email', email)
+          .single();
+
+        if (userData?.role !== 'admin') {
+          await supabase.auth.signOut();
+          setError('Access denied. Admin privileges required.');
+          setIsLoading(false);
+          return;
+        }
+
+        // Update last login
+        await supabase
+          .from('users')
+          .update({ last_login: new Date().toISOString() })
+          .eq('user_email', email);
+
+        history.push('/dashboard');
+      }
+      
+    } catch (err: any) {
+      console.error('Login error:', err);
+      if (err.message.includes('Email not confirmed')) {
+        setError('Please verify your email before logging in. Check your inbox.');
+      } else if (err.message.includes('Invalid login credentials')) {
+        setError('Invalid email or password.');
+      } else {
+        setError(err.message || 'Login failed');
+      }
+    } finally {
+      setIsLoading(false);
     }
-    
-    setIsLoading(false);
   };
+
+  if (checkingAdmin) {
+    return (
+      <IonPage>
+        <IonContent className="login-content">
+          <div className="login-container">
+            <IonSpinner name="crescent" />
+            <p>Loading...</p>
+          </div>
+        </IonContent>
+      </IonPage>
+    );
+  }
 
   return (
     <IonPage>
@@ -50,14 +147,12 @@ const Login: React.FC = () => {
       </IonHeader>
       <IonContent className="login-content">
         <div className="login-container">
-          {/* Header */}
           <div className="login-header">
             <h1 className="login-title">WELCOME BACK</h1>
             <div className="title-underline"></div>
             <p className="login-subtitle">ADMIN LOGIN</p>
           </div>
 
-          {/* Login Card */}
           <div className="login-card">
             <div className="card-inner">
               <h2 className="card-title">Sign In</h2>
@@ -65,7 +160,6 @@ const Login: React.FC = () => {
                 Enter your credentials to access the admin dashboard.
               </p>
 
-              {/* Email Input */}
               <div className="input-group">
                 <label className="input-label">EMAIL ADDRESS</label>
                 <input
@@ -78,7 +172,6 @@ const Login: React.FC = () => {
                 />
               </div>
 
-              {/* Password Input */}
               <div className="input-group">
                 <label className="input-label">PASSWORD</label>
                 <input
@@ -97,7 +190,6 @@ const Login: React.FC = () => {
                 </div>
               )}
 
-              {/* Login Button */}
               <button
                 className="login-button"
                 onClick={handleLogin}

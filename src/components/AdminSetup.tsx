@@ -1,43 +1,52 @@
-// src/components/AdminSetup.tsx
 import { useState, useEffect } from 'react';
 import {
   IonContent,
   IonPage,
+  IonButton,
   IonSpinner,
   IonAlert
 } from '@ionic/react';
-import AuthService from '../services/AuthService';
+import { supabase } from '../services/supabase';
 import './AdminSetup.css';
 
-interface AdminSetupProps {
-  onSetupComplete: () => void;
-}
-
-const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
+const AdminSetup: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
-  const [hasAdmin, setHasAdmin] = useState<boolean | null>(null);
+  const [hasUser, setHasUser] = useState<boolean | null>(null);
 
   useEffect(() => {
-    checkAdminStatus();
+    checkExistingUsers();
   }, []);
 
-  const checkAdminStatus = async () => {
-    const hasAdminUser = await AuthService.hasAdmin();
-    setHasAdmin(hasAdminUser);
-    if (hasAdminUser) {
-      onSetupComplete();
+  const checkExistingUsers = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('users')
+        .select('id')
+        .limit(1);
+      
+      // If users exist, redirect to login
+      if (data && data.length > 0) {
+        window.location.href = '/login';
+        return;
+      }
+      setHasUser(false);
+    } catch (error) {
+      console.error('Error checking users:', error);
+      setHasUser(false);
     }
   };
 
   const handleSetup = async () => {
-    if (!email || !password || !username) {
+    if (!email || !password || !username || !firstName) {
       setError('All fields are required');
       return;
     }
@@ -55,22 +64,54 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
     setIsLoading(true);
     setError('');
 
-    const result = await AuthService.signUp(email, password, username);
-    
-    if (result.success) {
-      setSuccessMessage(result.notification || 'Admin account created successfully');
+    try {
+      // Sign up with Supabase Auth
+      const { data: authData, error: authError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            username,
+            first_name: firstName,
+            last_name: lastName || ''
+          }
+        }
+      });
+
+      if (authError) throw authError;
+
+      // Wait for trigger to create user record
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Update role to admin (first user)
+      if (authData.user) {
+        await supabase
+          .from('users')
+          .update({ role: 'admin' })
+          .eq('id', authData.user.id);
+      }
+
+      setSuccessMessage('✅ Admin account created! Please check your email to verify.');
       setShowSuccess(true);
-      setTimeout(() => {
-        onSetupComplete();
-      }, 3000);
-    } else {
-      setError(result.error || 'Setup failed');
+      
+    } catch (err: any) {
+      console.error('Setup error:', err);
+      if (err.status === 429) {
+        setError('Too many signup attempts. Please wait a minute and try again.');
+      } else {
+        setError(err.message || 'Setup failed');
+      }
+    } finally {
+      setIsLoading(false);
     }
-    
-    setIsLoading(false);
   };
 
-  if (hasAdmin === null) {
+  // If users exist, don't render the form
+  if (hasUser === true) {
+    return null; // Will redirect via useEffect
+  }
+
+  if (hasUser === null) {
     return (
       <IonPage>
         <IonContent className="admin-loading">
@@ -83,16 +124,14 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
 
   return (
     <IonPage>
-      <IonContent className="admin-setup-content" scroll={false}>
+      <IonContent className="admin-setup-content">
         <div className="admin-setup-container">
-          {/* Header */}
           <div className="setup-header">
             <h1 className="setup-title">PROJECT HI AID</h1>
             <div className="title-underline"></div>
             <p className="setup-subtitle">ADMIN SETUP</p>
           </div>
 
-          {/* Card */}
           <div className="setup-card">
             <div className="card-inner">
               <h2 className="card-title">Welcome</h2>
@@ -100,7 +139,6 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
                 No admin user found. Create your administrator account.
               </p>
 
-              {/* Username */}
               <div className="input-group">
                 <label className="input-label">USERNAME</label>
                 <input
@@ -113,7 +151,30 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
                 />
               </div>
 
-              {/* Email */}
+              <div className="input-group">
+                <label className="input-label">FIRST NAME</label>
+                <input
+                  type="text"
+                  className="fancy-input"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="Enter your first name"
+                  disabled={isLoading}
+                />
+              </div>
+
+              <div className="input-group">
+                <label className="input-label">LAST NAME</label>
+                <input
+                  type="text"
+                  className="fancy-input"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="Enter your last name (optional)"
+                  disabled={isLoading}
+                />
+              </div>
+
               <div className="input-group">
                 <label className="input-label">EMAIL ADDRESS</label>
                 <input
@@ -126,7 +187,6 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
                 />
               </div>
 
-              {/* Password */}
               <div className="input-group">
                 <label className="input-label">PASSWORD</label>
                 <input
@@ -139,7 +199,6 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
                 />
               </div>
 
-              {/* Confirm Password */}
               <div className="input-group">
                 <label className="input-label">CONFIRM PASSWORD</label>
                 <input
@@ -158,7 +217,6 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
                 </div>
               )}
 
-              {/* Button */}
               <button
                 className="setup-button"
                 onClick={handleSetup}
@@ -176,10 +234,18 @@ const AdminSetup: React.FC<AdminSetupProps> = ({ onSetupComplete }) => {
 
         <IonAlert
           isOpen={showSuccess}
-          onDidDismiss={() => setShowSuccess(false)}
+          onDidDismiss={() => {
+            setShowSuccess(false);
+            window.location.href = '/login';
+          }}
           header="SUCCESS"
           message={successMessage}
-          buttons={['OK']}
+          buttons={[{
+            text: 'Go to Login',
+            handler: () => {
+              window.location.href = '/login';
+            }
+          }]}
         />
       </IonContent>
     </IonPage>
