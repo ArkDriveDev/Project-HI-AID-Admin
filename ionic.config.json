@@ -1,0 +1,7 @@
+{
+  "name": "Project-HI-AID-Admin",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

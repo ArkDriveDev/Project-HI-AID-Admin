@@ -1,0 +1,437 @@
+/* src/pages/UsersPage.css */
+
+/* ─── Header ──────────────────────────────────────────────── */
+.up-header {
+  --background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.up-toolbar {
+  --background: #fafafa;
+  --border-style: none;
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
+
+.up-back-btn {
+  --color: #1a1a1a;
+}
+
+.up-title-slot {
+  font-family: 'DM Mono', 'Courier New', monospace;
+}
+
+.up-wordmark {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+/* ─── Loading ─────────────────────────────────────────────── */
+.up-content {
+  --background: #f4f4f0;
+}
+
+.up-loading {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.up-spinner { --color: #aaa; width: 24px; height: 24px; }
+
+.up-loading-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin: 0;
+}
+
+/* ─── Page ────────────────────────────────────────────────── */
+.up-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.up-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.up-hero-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+  line-height: 1;
+}
+
+.up-hero-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #999;
+  margin: 0;
+}
+
+/* ─── Register button ─────────────────────────────────────── */
+.up-register-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.12s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.up-register-btn:hover { background: #333; }
+
+/* ─── Table head ──────────────────────────────────────────── */
+.up-table-head {
+  display: grid;
+  grid-template-columns: 1fr 150px 80px;
+  padding: 0 20px 10px;
+  gap: 12px;
+}
+
+.up-th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #bbb;
+}
+
+.up-th--r { text-align: right; }
+
+/* ─── Table body ──────────────────────────────────────────── */
+.up-table-body {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e4e4e4;
+  overflow: hidden;
+}
+
+.up-row {
+  display: grid;
+  grid-template-columns: 1fr 150px 80px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.12s;
+}
+
+.up-row:last-child { border-bottom: none; }
+.up-row:hover { background: #fafafa; }
+
+/* ─── Cells ───────────────────────────────────────────────── */
+.up-cell { display: flex; align-items: center; }
+.up-cell--user   { gap: 14px; min-width: 0; }
+.up-cell--joined { flex-direction: column; align-items: flex-start; gap: 2px; }
+.up-cell--role   { justify-content: flex-end; }
+
+/* ─── Avatar ──────────────────────────────────────────────── */
+.up-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #666;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid #e8e8e8;
+}
+
+.up-avatar--admin {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  border-color: #1a1a1a;
+}
+
+/* ─── User info ───────────────────────────────────────────── */
+.up-user-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.up-display-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.up-username {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #aaa;
+}
+
+.up-email {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: #c0c0c0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Date ────────────────────────────────────────────────── */
+.up-date      { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #666; }
+.up-last-login { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: #bbb; }
+
+/* ─── Role pill ───────────────────────────────────────────── */
+.up-role-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.up-role-pill--admin { background: #1a1a1a; color: #e5e5e5; }
+.up-role-pill--user  { background: #f0f0f0; color: #888; border: 1px solid #e4e4e4; }
+
+/* ─── Empty ───────────────────────────────────────────────── */
+.up-empty { padding: 48px 24px; text-align: center; }
+
+.up-empty-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #ccc;
+}
+
+/* ─── Modal overlay ───────────────────────────────────────── */
+/* Positioned fixed so it sits above everything including Ionic's IonContent */
+.up-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ─── Sheet ───────────────────────────────────────────────── */
+.up-sheet {
+  background: #f4f4f0;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.12);
+  animation: up-slide-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes up-slide-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ─── Sheet header ────────────────────────────────────────── */
+.up-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+  border-radius: 16px 16px 0 0;
+  flex-shrink: 0;
+}
+
+.up-sheet-close {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.up-sheet-close:hover { background: #f0f0f0; color: #1a1a1a; }
+
+/* ─── Sheet body ──────────────────────────────────────────── */
+.up-sheet-body {
+  padding: 24px 20px 40px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.up-sheet-desc {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+/* ─── Form fields ─────────────────────────────────────────── */
+.up-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.up-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.up-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.up-req { color: #dc2626; }
+
+.up-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.12s;
+  box-sizing: border-box;
+}
+
+.up-input::placeholder { color: #ccc; }
+.up-input:focus        { border-color: #1a1a1a; }
+.up-input:disabled     { background: #fafafa; color: #bbb; }
+
+/* ─── Form error ──────────────────────────────────────────── */
+.up-form-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #dc2626;
+  margin-bottom: 16px;
+}
+
+/* ─── Submit button ───────────────────────────────────────── */
+.up-submit-btn {
+  width: 100%;
+  height: 46px;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  transition: background 0.12s;
+}
+
+.up-submit-btn:hover:not(:disabled) { background: #333; }
+.up-submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .up-page        { padding: 24px 16px 40px; }
+  .up-hero-title  { font-size: 1.6rem; }
+  .up-table-head  { display: none; }
+
+  .up-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .up-cell--user   { grid-column: 1; grid-row: 1; }
+  .up-cell--role   { grid-column: 2; grid-row: 1; align-self: start; padding-top: 4px; }
+  .up-cell--joined { grid-column: 1; grid-row: 2; padding-left: 50px; }
+
+  .up-field-row    { grid-template-columns: 1fr; }
+  .up-register-btn { padding: 9px 14px; font-size: 0.65rem; }
+}
+
+/* ─── Dark mode ───────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .up-header    { --background: #111; border-bottom-color: #222; }
+  .up-toolbar   { --background: #111; }
+  .up-wordmark  { color: #e0e0e0; }
+  .up-back-btn  { --color: #e0e0e0; }
+  .up-content   { --background: #0e0e0e; }
+
+  .up-hero           { border-bottom-color: #222; }
+  .up-hero-title     { color: #f0f0f0; }
+
+  .up-register-btn   { background: #e5e5e5; color: #111; }
+  .up-register-btn:hover { background: #ccc; }
+
+  .up-table-body     { background: #161616; border-color: #252525; }
+  .up-row            { border-bottom-color: #1e1e1e; }
+  .up-row:hover      { background: #1a1a1a; }
+  .up-display-name   { color: #e0e0e0; }
+
+  .up-avatar         { background: #252525; color: #888; border-color: #333; }
+  .up-avatar--admin  { background: #e5e5e5; color: #111; border-color: #e5e5e5; }
+
+  .up-role-pill--user { background: #222; color: #666; border-color: #333; }
+
+  .up-sheet          { background: #0e0e0e; }
+  .up-sheet-header   { background: #161616; border-bottom-color: #252525; }
+  .up-sheet-close:hover { background: #252525; color: #e0e0e0; }
+
+  .up-input          { background: #161616; border-color: #2e2e2e; color: #e0e0e0; }
+  .up-input:focus    { border-color: #e0e0e0; }
+  .up-input:disabled { background: #111; color: #444; }
+
+  .up-submit-btn     { background: #e5e5e5; color: #111; }
+  .up-submit-btn:hover:not(:disabled) { background: #ccc; }
+  .up-submit-btn:disabled { background: #2a2a2a; color: #555; }
+}

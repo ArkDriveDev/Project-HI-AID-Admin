@@ -1,0 +1,612 @@
+/* src/pages/Dashboard.css */
+
+/* ─── Loading ─────────────────────────────────────────────── */
+.db-loading-content {
+  --background: #0a0a0a;
+}
+
+.db-loading-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.db-spinner {
+  --color: #e5e5e5;
+  width: 28px;
+  height: 28px;
+}
+
+.db-loading-text {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #666;
+  margin: 0;
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+.db-header {
+  --background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.db-toolbar {
+  --background: #fafafa;
+  --border-style: none;
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
+
+.db-menu-btn {
+  --color: #1a1a1a;
+}
+
+.db-title {
+  font-family: 'DM Mono', 'Courier New', monospace;
+}
+
+.db-title-wordmark {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+.db-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1a1a;
+  border-radius: 100px;
+  padding: 4px 12px 4px 4px;
+  cursor: pointer;
+}
+
+.db-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  color: #1a1a1a;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-user-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #e5e5e5;
+  text-transform: uppercase;
+}
+
+/* ─── Page ────────────────────────────────────────────────── */
+.db-content {
+  --background: #f4f4f0;
+}
+
+.db-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.db-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ddd;
+}
+
+.db-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-hero-greeting {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0;
+}
+
+.db-hero-name {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1;
+}
+
+.db-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: db-pulse 2s ease-in-out infinite;
+}
+
+@keyframes db-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.db-pulse-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* ─── Stat Strip ──────────────────────────────────────────── */
+.db-stat-strip {
+  display: flex;
+  align-items: stretch;
+  background: #1a1a1a;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.db-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 28px;
+}
+
+.db-stat-item--primary {
+  border-right: 1px solid #333;
+}
+
+.db-stat-divider {
+  width: 1px;
+  background: #2e2e2e;
+  flex-shrink: 0;
+}
+
+.db-stat-value {
+  font-family: 'Georgia', serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  color: #f0f0f0;
+  line-height: 1;
+}
+
+.db-stat-value--health {
+  color: #86efac;
+}
+
+.db-stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+  margin-top: 2px;
+}
+
+.db-stat-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: #555;
+  margin-top: 2px;
+}
+
+/* ─── Column Layout ───────────────────────────────────────── */
+.db-columns {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.db-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Panels ──────────────────────────────────────────────── */
+.db-panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e4e4e4;
+  overflow: hidden;
+}
+
+.db-panel--compact .db-panel-header {
+  padding-bottom: 0;
+}
+
+.db-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.db-panel-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0;
+}
+
+.db-text-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.db-text-btn:hover {
+  color: #555;
+}
+
+/* ─── Activity ────────────────────────────────────────────── */
+.db-activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.db-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.15s;
+}
+
+.db-activity-item:last-child {
+  border-bottom: none;
+}
+
+.db-activity-item:hover {
+  background: #fafafa;
+}
+
+.db-activity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.accent--green  { background: #22c55e; }
+.accent--amber  { background: #f59e0b; }
+.accent--blue   { background: #3b82f6; }
+.accent--muted  { background: #d1d5db; }
+
+.db-activity-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.db-activity-action {
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.db-activity-user {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #aaa;
+}
+
+.db-activity-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+.db-empty {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.db-empty-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #ccc;
+  letter-spacing: 0.1em;
+}
+
+/* ─── Status ──────────────────────────────────────────────── */
+.db-status-grid {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.db-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.db-status-row:last-child {
+  border-bottom: none;
+}
+
+.db-status-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+.db-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: #22c55e;
+  text-transform: uppercase;
+}
+
+.db-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ─── Actions ─────────────────────────────────────────────── */
+.db-actions-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.db-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f5f5f5;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  width: 100%;
+}
+
+.db-action-btn:last-child {
+  border-bottom: none;
+}
+
+.db-action-btn:hover {
+  background: #fafafa;
+}
+
+.db-action-btn:hover .db-action-arrow {
+  transform: translateX(3px);
+  color: #1a1a1a;
+}
+
+.db-action-btn--primary .db-action-icon {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.db-action-btn--danger .db-action-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.db-action-btn--danger .db-action-name {
+  color: #dc2626;
+}
+
+.db-action-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-action-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-action-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.db-action-desc {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.db-action-arrow {
+  color: #ccc;
+  flex-shrink: 0;
+  transition: transform 0.15s, color 0.15s;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .db-page {
+    padding: 24px 16px 40px;
+  }
+
+  .db-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+  }
+
+  .db-hero-name {
+    font-size: 1.75rem;
+  }
+
+  .db-stat-strip {
+    flex-direction: column;
+  }
+
+  .db-stat-divider {
+    width: auto;
+    height: 1px;
+  }
+
+  .db-stat-item {
+    padding: 18px 20px;
+  }
+
+  .db-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Dark Mode ───────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .db-header {
+    --background: #111;
+    border-bottom-color: #222;
+  }
+
+  .db-toolbar {
+    --background: #111;
+  }
+
+  .db-title-wordmark {
+    color: #e0e0e0;
+  }
+
+  .db-menu-btn {
+    --color: #e0e0e0;
+  }
+
+  .db-content {
+    --background: #0e0e0e;
+  }
+
+  .db-hero {
+    border-bottom-color: #222;
+  }
+
+  .db-hero-name {
+    color: #f0f0f0;
+  }
+
+  .db-stat-strip {
+    background: #181818;
+    border: 1px solid #252525;
+  }
+
+  .db-stat-divider {
+    background: #252525;
+  }
+
+  .db-panel {
+    background: #161616;
+    border-color: #252525;
+  }
+
+  .db-panel-header {
+    border-bottom-color: #222;
+  }
+
+  .db-activity-item {
+    border-bottom-color: #1e1e1e;
+  }
+
+  .db-activity-item:hover {
+    background: #1a1a1a;
+  }
+
+  .db-activity-action {
+    color: #e0e0e0;
+  }
+
+  .db-action-btn {
+    border-bottom-color: #1e1e1e;
+  }
+
+  .db-action-btn:hover {
+    background: #1a1a1a;
+  }
+
+  .db-action-btn--primary .db-action-icon {
+    background: #e5e5e5;
+    color: #111;
+  }
+
+  .db-action-icon {
+    background: #222;
+    color: #888;
+  }
+
+  .db-action-name {
+    color: #e0e0e0;
+  }
+
+  .db-text-btn {
+    color: #e0e0e0;
+  }
+
+  .db-status-row {
+    border-bottom-color: #1e1e1e;
+  }
+}
