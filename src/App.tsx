@@ -1,5 +1,5 @@
 // src/App.tsx
-import { Route } from 'react-router-dom';
+import { Route, Redirect } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, IonSplitPane } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Login from './pages/Login';
@@ -23,7 +23,9 @@ const App: React.FC = () => (
         <ProtectedRoute exact path="/users" component={UsersPage} requiredRole="admin" />
         <ProtectedRoute exact path="/activity-logs" component={ActivityLogs} requiredRole="admin" />
         <ProtectedRoute exact path="/hologram-analytics" component={AdminStats} requiredRole="admin" />
-        <Route exact path="/" render={() => <Login />} />
+        <Route exact path="/">
+          <Redirect to="/login" />
+        </Route>
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>
